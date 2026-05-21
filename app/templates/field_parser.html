@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}协议字段解析器 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>协议字段解析器</h1>
+    <p class="subtitle">输入 IPv4、TCP、UDP 头部十六进制数据，逐字段解释偏移、长度和值</p>
+</div>
+
+<section class="proto-section">
+    <div class="import-grid">
+        <div class="subnet-tool">
+            <label>
+                协议
+                <select id="parserType"></select>
+            </label>
+            <label>
+                头部十六进制
+                <textarea id="parserInput" rows="6"></textarea>
+            </label>
+            <button class="btn btn-primary" id="parseFields" type="button">解析字段</button>
+        </div>
+        <div>
+            <div class="header-table-wrap">
+                <table class="header-table">
+                    <thead>
+                        <tr>
+                            <th>字段</th>
+                            <th>偏移</th>
+                            <th>值</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fieldParserResult"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const FIELD_PARSERS = {{ parsers | safe }};
+</script>
+<script src="/static/js/field-parser.js"></script>
+{% endblock %}

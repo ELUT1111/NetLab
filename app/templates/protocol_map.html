@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}协议关系图{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>协议关系图</h1>
+    <p class="subtitle">把常见协议放在同一张图里，理解它们在真实网络访问链路中的先后关系</p>
+</div>
+
+<section class="proto-section">
+    <div class="protocol-map" id="protocolMap">
+        {% for node in graph.nodes %}
+        <button class="protocol-node" type="button" data-node="{{ node.id }}">
+            <strong>{{ node.label }}</strong>
+            <span>{{ node.group }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">关系说明</h2>
+    <div class="graph-detail" id="graphDetail">
+        <p class="proto-card-body">点击任意协议查看它的上下游关系。</p>
+    </div>
+    <div class="edge-list">
+        {% for edge in graph.edges %}
+        <div class="route-row" data-from="{{ edge.from }}" data-to="{{ edge.to }}">
+            <span>{{ edge.from|upper }} → {{ edge.to|upper }}</span>
+            <strong>{{ edge.label }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const PROTOCOL_GRAPH = {{ graph | tojson }};
+</script>
+<script src="/static/js/protocol-map.js"></script>
+{% endblock %}

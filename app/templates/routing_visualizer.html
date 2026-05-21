@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}路由算法可视化 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>路由算法可视化</h1>
+    <p class="subtitle">交互观察 Dijkstra 最短路径计算，并对比距离向量与 BGP 策略路由思路</p>
+</div>
+
+<section class="proto-section">
+    <div class="routing-controls">
+        <label>
+            源节点
+            <select id="routeSource"></select>
+        </label>
+        <label>
+            目标节点
+            <select id="routeTarget"></select>
+        </label>
+        <button class="btn btn-primary" type="button" id="runDijkstra">运行 Dijkstra</button>
+    </div>
+    <div class="routing-visual-grid">
+        <div class="routing-graph" id="routingGraph"></div>
+        <div class="routing-result">
+            <h2>计算过程</h2>
+            <div class="layer-diagnosis" id="routingSteps"></div>
+        </div>
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">算法理解要点</h2>
+    <div class="concept-tags">
+        {% for concept in concepts %}
+        <span class="concept-tag">{{ concept }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ROUTING_DATA = {{ visualizer | safe }};
+</script>
+<script src="/static/js/routing-visualizer.js"></script>
+{% endblock %}

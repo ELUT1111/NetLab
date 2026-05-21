@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}考试与面试模式 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>考试与面试模式</h1>
+    <p class="subtitle">随机组卷、限时答题和面试问答复盘，面向考前检查与求职准备</p>
+</div>
+
+<section class="proto-section">
+    <div class="exam-controls">
+        <label>
+            题量
+            <select id="examSize">
+                <option value="10">10 题</option>
+                <option value="20">20 题</option>
+                <option value="30">30 题</option>
+            </select>
+        </label>
+        <label>
+            时间
+            <select id="examMinutes">
+                <option value="10">10 分钟</option>
+                <option value="20">20 分钟</option>
+                <option value="30">30 分钟</option>
+            </select>
+        </label>
+        <button class="btn btn-primary" id="startExam" type="button">开始组卷</button>
+    </div>
+    <div class="route-row exam-status">
+        <span id="examTimer">尚未开始</span>
+        <strong id="examScore">0 / 0</strong>
+    </div>
+    <div id="examPaper" class="exam-paper"></div>
+    <div class="report-actions">
+        <button class="btn btn-secondary" id="submitExam" type="button">提交试卷</button>
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">面试问答</h2>
+    <div class="reference-grid">
+        {% for prompt in prompts %}
+        <article class="reference-card">
+            <span class="lab-badge">{{ prompt.topic }}</span>
+            <h2>{{ prompt.question }}</h2>
+            <details class="answer-panel">
+                <summary>查看回答要点</summary>
+                <p>{{ prompt.answer }}</p>
+            </details>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const EXAM_QUESTIONS = {{ questions | safe }};
+const EXAM_QUESTION_COUNT = {{ question_count }};
+</script>
+<script src="/static/js/exam-mode.js"></script>
+{% endblock %}

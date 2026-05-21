@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}真实 PCAP 样例库 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>真实 PCAP 样例库</h1>
+    <p class="subtitle">内置典型抓包文本样例，用过滤器、症状和分析结论训练报文阅读</p>
+</div>
+
+<section class="reference-grid">
+    {% for sample in samples %}
+    <article class="reference-card pcap-sample-card">
+        <div class="reference-card-head">
+            <span class="lab-badge">{{ sample.protocol }}</span>
+            <h2>{{ sample.title }}</h2>
+            <p>{{ sample.symptom }}</p>
+        </div>
+        <h3>过滤器</h3>
+        <div class="command-list"><code>{{ sample.filter }}</code></div>
+        <h3>样例文本</h3>
+        <pre class="example-box">{{ sample.text }}</pre>
+        <div class="packet-insight">{{ sample.analysis }}</div>
+        <button class="btn btn-secondary copy-pcap" type="button" data-sample="{{ sample.text | e }}">复制到导入区</button>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/pcap-library.js"></script>
+{% endblock %}

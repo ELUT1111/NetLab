@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}综合实战任务 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>综合实战任务</h1>
+    <p class="subtitle">用真实问题把 DNS、子网、路由、传输层、TLS、HTTP 和排障证据串起来</p>
+</div>
+
+<section class="reference-grid">
+    {% for case in cases %}
+    <article class="reference-card">
+        <div class="reference-card-head">
+            <h2>{{ case.title }}</h2>
+            <p>{{ case.scenario }}</p>
+        </div>
+        <h3>目标</h3>
+        <p>{{ case.goal }}</p>
+        <h3>已知信号</h3>
+        <ul>
+            {% for signal in case.signals %}
+            <li>{{ signal }}</li>
+            {% endfor %}
+        </ul>
+        <h3>任务</h3>
+        <ol class="task-list">
+            {% for task in case.tasks %}
+            <li>{{ task }}</li>
+            {% endfor %}
+        </ol>
+        <details class="answer-panel">
+            <summary>查看参考解法</summary>
+            <p>{{ case.answer }}</p>
+        </details>
+        <div class="study-links">
+            {% for link in case.links %}
+            <a href="{{ link }}">{{ link }}</a>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}网络拓扑模拟器{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>网络拓扑模拟器</h1>
+    <p class="subtitle">选择源和目标，观察同网段交换与跨网段路由的路径差异</p>
+</div>
+
+<section class="proto-section">
+    <div class="topology-controls">
+        <label>
+            源节点
+            <select id="sourceNode">
+                {% for node in topology.nodes %}
+                <option value="{{ node.id }}" {% if node.id == "pc-a" %}selected{% endif %}>{{ node.label }} · {{ node.ip }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            目标节点
+            <select id="targetNode">
+                {% for node in topology.nodes %}
+                <option value="{{ node.id }}" {% if node.id == "web" %}selected{% endif %}>{{ node.label }} · {{ node.ip }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="btn btn-primary" id="simulatePath" type="button">模拟路径</button>
+    </div>
+    <div class="scenario-pills">
+        {% for scenario in topology.scenarios %}
+        <button class="scenario-pill" type="button" data-source="{{ scenario.source }}" data-target="{{ scenario.target }}">
+            {{ scenario.title }}
+        </button>
+        {% endfor %}
+    </div>
+
+    <div class="topology-canvas" id="topologyCanvas">
+        {% for link in topology.links %}
+        <div class="topology-link" data-source="{{ link.source }}" data-target="{{ link.target }}">
+            <span>{{ link.label }}</span>
+        </div>
+        {% endfor %}
+        {% for node in topology.nodes %}
+        <button class="topology-node {{ node.type }}" type="button" data-node="{{ node.id }}" style="left: {{ node.x }}%; top: {{ node.y }}%;">
+            <strong>{{ node.label }}</strong>
+            <span>{{ node.ip }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">转发过程</h2>
+    <div class="route-demo" id="pathSummary"></div>
+    <div class="layer-diagnosis" id="pathSteps"></div>
+    <div class="report-actions">
+        <button class="btn btn-secondary" id="generateTopologyReport" type="button">生成拓扑实验报告</button>
+    </div>
+    <div class="report-box" id="topologyReport"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/topology.js"></script>
+{% endblock %}

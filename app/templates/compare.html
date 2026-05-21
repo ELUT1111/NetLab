@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}概念对比 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>概念对比页</h1>
+    <p class="subtitle">集中梳理容易混淆的网络概念，明确边界和适用场景</p>
+</div>
+
+<section class="compare-list">
+    {% for item in comparisons %}
+    <article class="compare-card">
+        <div class="compare-title">
+            <h2>{{ item.title }}</h2>
+            <a href="{{ item.link }}">查看专题</a>
+        </div>
+        <div class="compare-sides">
+            <div>
+                <strong>左侧概念</strong>
+                <p>{{ item.left }}</p>
+            </div>
+            <div>
+                <strong>右侧概念</strong>
+                <p>{{ item.right }}</p>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

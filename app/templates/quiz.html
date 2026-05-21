@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}知识测验 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>知识测验</h1>
+    <p class="subtitle">检验你的网络知识学习成果，每题附带详细解析</p>
+</div>
+
+<div class="quiz-container">
+    <section class="quiz-controls">
+        <label>
+            题目分类
+            <select id="categoryFilter"></select>
+        </label>
+        <label>
+            练习模式
+            <select id="modeFilter">
+                <option value="all">全部题目</option>
+                <option value="wrong">只练错题</option>
+                <option value="unseen">未做题目</option>
+            </select>
+        </label>
+        <label>
+            难度
+            <select id="difficultyFilter"></select>
+        </label>
+        <label>
+            题型
+            <select id="typeFilter"></select>
+        </label>
+        <label>
+            技能
+            <select id="skillFilter"></select>
+        </label>
+        <button class="btn btn-secondary" type="button" id="resetWrongBtn">清空错题</button>
+    </section>
+
+    <section class="quiz-insights" id="quizInsights"></section>
+
+    <!-- Progress -->
+    <div class="quiz-progress" id="quizProgress">
+        <span id="questionCounter">第 1 / {{ question_count }} 题</span>
+        <div class="progress-bar" style="flex: 1;">
+            <div class="progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="quiz-score">
+            <span class="correct">✓ <span id="correctCount">0</span></span>
+            <span class="wrong">✗ <span id="wrongCount">0</span></span>
+        </div>
+    </div>
+
+    <!-- Question -->
+    <div class="quiz-question" id="quizQuestion">
+        <div class="q-number" id="qNumber">第 1 题</div>
+        <span class="q-category" id="qCategory">OSI基础</span>
+        <div class="q-meta" id="qMeta"></div>
+        <div class="q-text" id="qText">加载中...</div>
+        <div class="quiz-options" id="qOptions"></div>
+        <div class="quiz-explain" id="qExplain"></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="quiz-nav">
+        <button class="btn btn-secondary" id="btnPrev" onclick="prevQuestion()" disabled>⬅ 上一题</button>
+        <span id="navStatus" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+        <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()" disabled>下一题 ➡</button>
+    </div>
+
+    <!-- Result -->
+    <div class="quiz-result" id="quizResult">
+        <h2>测验完成！</h2>
+        <div class="score-big" id="finalScore">0%</div>
+        <div class="score-detail" id="finalDetail">答对 0 / {{ question_count }} 题</div>
+        <button class="btn btn-primary" onclick="restartQuiz()">🔄 重新开始</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const QUESTIONS = {{ questions | safe }};
+</script>
+<script src="/static/js/quiz.js"></script>
+{% endblock %}

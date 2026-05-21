@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}计算机网络交互学习平台{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>计算机网络交互学习平台</h1>
+    <p class="subtitle">深入理解 OSI 七层模型与 TCP/IP 四层模型，体验数据包从发送到接收的完整旅程</p>
+</div>
+
+<!-- Network Animation -->
+<div class="network-animation" id="networkAnim">
+    <div class="network-node" style="left: 20px; top: 70px;">💻</div>
+    <div class="network-node" style="left: 50%; top: 70px; transform: translateX(-50%);">🔀</div>
+    <div class="network-node" style="right: 20px; top: 70px;">🖥️</div>
+    <div class="data-particle" style="top: 95px;"></div>
+</div>
+
+<!-- Model Comparison -->
+<div class="comparison-section">
+    <!-- OSI Model -->
+    <div class="model-column">
+        <h2><span style="color: var(--accent-blue);">📡</span> OSI 七层模型</h2>
+        <div class="mini-layers">
+            {% for layer in osi_layers %}
+            <a href="/osi#layer-{{ layer.number }}" class="mini-layer" style="animation-delay: {{ loop.index * 0.1 }}s">
+                <div class="ml-num" style="background: {{ layer.color }};">{{ layer.number }}</div>
+                <span class="ml-icon">{{ layer.icon }}</span>
+                <span class="ml-name">{{ layer.name }} <small style="color: var(--text-muted)">{{ layer.name_en }}</small></span>
+                <span class="ml-pdu">{{ layer.pdu }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- TCP/IP Model -->
+    <div class="model-column">
+        <h2><span style="color: var(--accent-green);">🔗</span> TCP/IP 四层模型</h2>
+        <div class="mini-layers">
+            {% for layer in tcpip_layers %}
+            <a href="/tcpip#layer-{{ layer.number }}" class="mini-layer" style="animation-delay: {{ loop.index * 0.1 }}s">
+                <div class="ml-num" style="background: {{ layer.color }};">{{ layer.number }}</div>
+                <span class="ml-icon">{{ layer.icon }}</span>
+                <span class="ml-name">{{ layer.name }} <small style="color: var(--text-muted)">{{ layer.name_en }}</small></span>
+                <span class="ml-pdu">{{ layer.pdu }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<section class="proto-section adaptive-section">
+    <h2 class="proto-section-title">自适应推荐</h2>
+    <div class="adaptive-recommendations" id="adaptiveRecommendations">
+        <div class="route-row">
+            <span>正在根据学习进度和测验记录生成建议</span>
+            <strong>加载中</strong>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Cards -->
+<div class="home-features">
+    <a href="/roadmap" class="feature-card">
+        <div class="feature-icon">🧭</div>
+        <h3>学习路线</h3>
+        <p>按阶段学习网络基础、局域网、路由、传输层、现代 Web、安全与排障</p>
+    </a>
+    <a href="/subnetting" class="feature-card">
+        <div class="feature-icon">🧮</div>
+        <h3>IP 与子网划分</h3>
+        <p>系统掌握 CIDR、子网掩码、网络地址、广播地址和最长前缀匹配</p>
+    </a>
+    <a href="/flow" class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>数据流模拟器</h3>
+        <p>输入消息，观看数据从应用层到物理层的完整封装、传输、解封装过程</p>
+    </a>
+    <a href="/packet-lab" class="feature-card">
+        <div class="feature-icon">🔎</div>
+        <h3>抓包实验室</h3>
+        <p>用典型报文序列学习 DNS、TCP、TLS、HTTP 的抓包观察点和过滤表达式</p>
+    </a>
+    <a href="/troubleshooting" class="feature-card">
+        <div class="feature-icon">🧯</div>
+        <h3>故障排查训练场</h3>
+        <p>从症状、命令输出和分层证据判断故障发生在 DNS、TCP、TLS 还是应用链路</p>
+    </a>
+    <a href="/topology" class="feature-card">
+        <div class="feature-icon">🖧</div>
+        <h3>网络拓扑模拟器</h3>
+        <p>选择源和目标，观察同网段与跨网段通信时 ARP、交换和路由路径的差异</p>
+    </a>
+    <a href="/protocol-map" class="feature-card">
+        <div class="feature-icon">🕸️</div>
+        <h3>协议关系图</h3>
+        <p>把 DHCP、ARP、IP、TCP、TLS、HTTP、QUIC、CDN 等协议放在一张关系图里理解</p>
+    </a>
+    <a href="/osi" class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>OSI 七层详解</h3>
+        <p>逐层深入学习每个层的功能、协议、PDU格式和关键概念</p>
+    </a>
+    <a href="/tcpip" class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>TCP/IP 四层详解</h3>
+        <p>理解TCP/IP模型各层，以及与OSI模型的映射关系</p>
+    </a>
+    <a href="/quiz" class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>知识测验</h3>
+        <p>通过选择题检验学习成果，每题附带详细解析</p>
+    </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/recommendations.js"></script>
+{% endblock %}

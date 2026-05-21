@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}内容健康检查 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>内容健康检查</h1>
+    <p class="subtitle">自动检查专题数量、题库规模、实验覆盖和内容链接一致性</p>
+</div>
+
+<section class="proto-section">
+    <div class="health-status {{ health.status }}">
+        <strong>{{ "正常" if health.status == "ok" else "需要关注" }}</strong>
+        <span>{{ health.status }}</span>
+    </div>
+    <div class="health-metrics">
+        <div><span>协议专题</span><strong>{{ health.protocol_details }}</strong></div>
+        <div><span>层级协议卡片</span><strong>{{ health.layer_protocol_cards }}</strong></div>
+        <div><span>测验题目</span><strong>{{ health.quiz_questions }}</strong></div>
+        <div><span>抓包实验</span><strong>{{ health.packet_scenarios }}</strong></div>
+        <div><span>排障场景</span><strong>{{ health.troubleshooting_scenarios }}</strong></div>
+    </div>
+</section>
+
+<section class="study-grid">
+    <article class="study-panel">
+        <div class="study-panel-head"><h2>缺少详情页</h2></div>
+        {% if health.missing_detail_pages %}
+        <ul>
+            {% for name in health.missing_detail_pages %}
+            <li>{{ name }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>未发现缺少详情页的层级协议卡片。</p>
+        {% endif %}
+    </article>
+    <article class="study-panel">
+        <div class="study-panel-head"><h2>缺失关联链接</h2></div>
+        {% if health.missing_related_links %}
+        <ul>
+            {% for item in health.missing_related_links %}
+            <li>{{ item.source }} → {{ item.related }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>未发现无法解析的关联协议链接。</p>
+        {% endif %}
+    </article>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">题库分类</h2>
+    <div class="filter-chips">
+        {% for category in health.quiz_categories %}
+        <code>{{ category }}</code>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

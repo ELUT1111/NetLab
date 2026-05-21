@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}网络设计题模块 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>网络设计题模块</h1>
+    <p class="subtitle">训练地址规划、VLAN、路由策略、ACL、防火墙、NAT 和 DMZ 设计能力</p>
+</div>
+
+<section class="reference-grid">
+    {% for case in cases %}
+    <article class="reference-card">
+        <div class="reference-card-head">
+            <h2>{{ case.title }}</h2>
+        </div>
+        <h3>需求</h3>
+        <ul>
+            {% for item in case.requirements %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <h3>交付物</h3>
+        <ol class="task-list">
+            {% for item in case.deliverables %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ol>
+        <details class="answer-panel">
+            <summary>查看参考设计</summary>
+            <p>{{ case.reference }}</p>
+        </details>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}IPv6 专区 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>IPv6 专区</h1>
+    <p class="subtitle">系统学习 IPv6 地址、SLAAC、DHCPv6、NDP 和排障关键点</p>
+</div>
+
+<section class="study-grid">
+    {% for section in module.sections %}
+    <article class="study-panel">
+        <div class="study-panel-head"><h2>{{ section.title }}</h2></div>
+        <ul>
+            {% for point in section.points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">IPv6 小练习</h2>
+    <div class="reference-grid">
+        {% for lab in module.labs %}
+        <article class="reference-card">
+            <h2>{{ lab.task }}</h2>
+            <details class="answer-panel">
+                <summary>查看答案</summary>
+                <p>{{ lab.answer }}</p>
+            </details>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

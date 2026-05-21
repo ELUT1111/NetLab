@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}计算机网络交互学习平台{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-brand">
+                <span class="brand-icon">🌐</span>
+                <span>NetLab</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="{% if request.url.path == '/' %}active{% endif %}">🏠 首页</a></li>
+                <li><a href="/roadmap" class="{% if request.url.path == '/roadmap' %}active{% endif %}">🧭 学习路线</a></li>
+                <li><a href="/osi" class="{% if request.url.path == '/osi' %}active{% endif %}">📡 OSI模型</a></li>
+                <li><a href="/tcpip" class="{% if request.url.path == '/tcpip' %}active{% endif %}">🔗 TCP/IP模型</a></li>
+                <li><a href="/subnetting" class="{% if request.url.path == '/subnetting' %}active{% endif %}">🧮 子网</a></li>
+                <li><a href="/flow" class="{% if request.url.path == '/flow' %}active{% endif %}">🚀 数据流模拟</a></li>
+                <li><a href="/tcp-congestion" class="{% if request.url.path == '/tcp-congestion' %}active{% endif %}">📈 TCP拥塞</a></li>
+                <li><a href="/packet-lab" class="{% if request.url.path == '/packet-lab' %}active{% endif %}">🔎 抓包</a></li>
+                <li><a href="/pcap-library" class="{% if request.url.path == '/pcap-library' %}active{% endif %}">📦 PCAP</a></li>
+                <li><a href="/troubleshooting" class="{% if request.url.path == '/troubleshooting' %}active{% endif %}">🧯 排障</a></li>
+                <li><a href="/practice-cases" class="{% if request.url.path == '/practice-cases' %}active{% endif %}">🎯 实战</a></li>
+                <li><a href="/network-design" class="{% if request.url.path == '/network-design' %}active{% endif %}">🏗️ 设计题</a></li>
+                <li><a href="/topology" class="{% if request.url.path == '/topology' %}active{% endif %}">🖧 拓扑</a></li>
+                <li><a href="/routing-visualizer" class="{% if request.url.path == '/routing-visualizer' %}active{% endif %}">🧮 路由算法</a></li>
+                <li><a href="/ipv6" class="{% if request.url.path == '/ipv6' %}active{% endif %}">🌍 IPv6</a></li>
+                <li><a href="/security-labs" class="{% if request.url.path == '/security-labs' %}active{% endif %}">🔐 安全实验</a></li>
+                <li><a href="/protocol-map" class="{% if request.url.path == '/protocol-map' %}active{% endif %}">🕸️ 关系图</a></li>
+                <li><a href="/learning-graph" class="{% if request.url.path == '/learning-graph' %}active{% endif %}">🧩 依赖图</a></li>
+                <li><a href="/content-map" class="{% if request.url.path == '/content-map' %}active{% endif %}">🗺️ 地图</a></li>
+                <li><a href="/tools" class="{% if request.url.path == '/tools' %}active{% endif %}">🛠️ 工具</a></li>
+                <li><a href="/field-parser" class="{% if request.url.path == '/field-parser' %}active{% endif %}">🧾 字段</a></li>
+                <li><a href="/compare" class="{% if request.url.path == '/compare' %}active{% endif %}">⚖️ 对比</a></li>
+                <li><a href="/cheatsheets" class="{% if request.url.path == '/cheatsheets' %}active{% endif %}">📌 速查</a></li>
+                <li><a href="/search" class="{% if request.url.path == '/search' %}active{% endif %}">🔍 搜索</a></li>
+                <li><a href="/quiz" class="{% if request.url.path == '/quiz' %}active{% endif %}">📝 知识测验</a></li>
+                <li><a href="/exam-mode" class="{% if request.url.path == '/exam-mode' %}active{% endif %}">🎓 考试</a></li>
+                <li><a href="/health" class="{% if request.url.path == '/health' %}active{% endif %}">✅ 健康</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}OSI 七层模型详解{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>OSI 七层模型详解</h1>
+    <p class="subtitle">开放式系统互连模型 — 从物理层到应用层，逐层理解网络通信的每一环节</p>
+</div>
+
+<div class="layers-grid">
+    {% for layer in layers %}
+    <div class="layer-card" id="layer-{{ layer.number }}" onclick="toggleLayer(this)">
+        <div class="layer-header">
+            <div class="layer-number" style="background: {{ layer.color }};">{{ layer.number }}</div>
+            <div class="layer-info">
+                <h3>{{ layer.icon }} {{ layer.name }} <small style="color: var(--text-muted); font-weight: 400">{{ layer.name_en }}</small></h3>
+                <span class="layer-subtitle">{{ layer.function[:60] }}...</span>
+            </div>
+            <span class="layer-pdu">{{ layer.pdu }}</span>
+            <span class="layer-toggle">▼</span>
+        </div>
+        <div class="layer-content">
+            <p class="layer-description">{{ layer.function }}</p>
+
+            <div class="concepts-section">
+                <h4>💡 核心概念</h4>
+                <div class="concept-tags">
+                    {% for concept in layer.key_concepts %}
+                    <span class="concept-tag">{{ concept }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="protocols-section">
+                <h4>📋 主要协议</h4>
+                <div class="protocol-grid">
+                    {% for proto in layer.protocols %}
+                    <a class="protocol-card-link" href="/protocol/{{ proto.name | proto_slug }}">
+                    <div class="protocol-card">
+                        <div class="proto-name">{{ proto.name }}</div>
+                        <div class="proto-port">端口: {{ proto.port }}</div>
+                        <div class="proto-desc">{{ proto.desc }}</div>
+                        {% if proto.headers %}
+                        <div class="header-fields">
+                            <details onclick="event.stopPropagation()">
+                                <summary>📦 协议字段 / 头部格式</summary>
+                                <ul>
+                                    {% for field in proto.headers %}
+                                    <li>{{ field }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </details>
+                        </div>
+                        {% endif %}
+                        <div class="proto-detail-hint">点击查看详解 →</div>
+                    </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/layer-toggle.js"></script>
+{% endblock %}

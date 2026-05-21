@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}抓包实验室{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>抓包实验室</h1>
+    <p class="subtitle">从典型报文序列中练习 Wireshark 观察点、过滤表达式和分层分析</p>
+</div>
+
+<div class="lab-layout">
+    <aside class="lab-sidebar">
+        {% for scenario in scenarios %}
+        <button class="lab-tab {% if loop.first %}active{% endif %}" type="button" data-scenario="{{ scenario.id }}">
+            <span>{{ scenario.title }}</span>
+            <small>{{ scenario.goal }}</small>
+        </button>
+        {% endfor %}
+    </aside>
+
+    <section class="lab-main">
+        {% for scenario in scenarios %}
+        <article class="lab-panel {% if loop.first %}active{% endif %}" data-panel="{{ scenario.id }}">
+            <div class="lab-panel-head">
+                <div>
+                    <h2>{{ scenario.title }}</h2>
+                    <p>{{ scenario.goal }}</p>
+                </div>
+                <div class="filter-chips">
+                    {% for filter in scenario.filters %}
+                    <code>{{ filter }}</code>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="packet-list">
+                {% for packet in scenario.packets %}
+                <div class="packet-row">
+                    <div class="packet-meta">
+                        <span>{{ packet.time }}s</span>
+                        <strong>{{ packet.protocol }}</strong>
+                        <em>{{ packet.layer }}</em>
+                    </div>
+                    <div class="packet-body">
+                        <h3>{{ packet.summary }}</h3>
+                        <p>{{ packet.src }} → {{ packet.dst }}</p>
+                        <ul>
+                            {% for field in packet.fields %}
+                            <li>{{ field }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="packet-insight">{{ packet.insight }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="report-actions">
+                <button class="btn btn-secondary generate-report" type="button">生成实验报告</button>
+            </div>
+            <div class="report-box" data-report-for="{{ scenario.id }}"></div>
+        </article>
+        {% endfor %}
+    </section>
+</div>
+
+<section class="proto-section import-tool">
+    <h2 class="proto-section-title">真实抓包样例导入</h2>
+    <div class="import-grid">
+        <label>
+            粘贴 Wireshark / tcpdump 文本
+            <textarea id="packetImportInput" rows="8" placeholder="例如：12.003 IP 192.168.1.10.51512 > 8.8.8.8.53: UDP, DNS query A example.com"></textarea>
+        </label>
+        <div>
+            <button class="btn btn-primary" id="parsePacketImport" type="button">解析样例</button>
+            <div class="packet-import-result" id="packetImportResult"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/lab-tabs.js"></script>
+{% endblock %}

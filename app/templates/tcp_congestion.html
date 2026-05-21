@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}TCP 拥塞控制模拟器 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>TCP 拥塞控制模拟器</h1>
+    <p class="subtitle">观察 cwnd、ssthresh、慢启动、拥塞避免、丢包和 ECN 反馈如何影响吞吐</p>
+</div>
+
+<section class="proto-section">
+    <div class="routing-controls">
+        <label>
+            场景
+            <select id="congestionScenario"></select>
+        </label>
+        <label>
+            RTT
+            <select id="congestionRtt">
+                <option value="20">20 ms</option>
+                <option value="80">80 ms</option>
+                <option value="160">160 ms</option>
+            </select>
+        </label>
+        <button class="btn btn-primary" type="button" id="runCongestion">运行模拟</button>
+    </div>
+    <div class="congestion-chart" id="congestionChart"></div>
+    <div class="route-demo" id="congestionSummary"></div>
+    <div class="layer-diagnosis" id="congestionSteps"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const CONGESTION_SCENARIOS = {{ scenarios | safe }};
+</script>
+<script src="/static/js/tcp-congestion.js"></script>
+{% endblock %}

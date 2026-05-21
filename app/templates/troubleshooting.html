@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}故障排查训练场{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>故障排查训练场</h1>
+    <p class="subtitle">按 DNS、网络层、传输层、TLS、HTTP 的顺序定位真实故障</p>
+</div>
+
+<div class="lab-layout">
+    <aside class="lab-sidebar">
+        {% for scenario in scenarios %}
+        <button class="lab-tab {% if loop.first %}active{% endif %}" type="button" data-scenario="{{ scenario.id }}">
+            <span>{{ scenario.title }}</span>
+            <small>{{ scenario.symptom }}</small>
+        </button>
+        {% endfor %}
+    </aside>
+
+    <section class="lab-main">
+        {% for scenario in scenarios %}
+        <article class="lab-panel {% if loop.first %}active{% endif %}" data-panel="{{ scenario.id }}">
+            <div class="lab-panel-head">
+                <div>
+                    <h2>{{ scenario.title }}</h2>
+                    <p>{{ scenario.symptom }}</p>
+                </div>
+                <span class="lab-badge">{{ scenario.answer_layer }}</span>
+            </div>
+
+            <div class="study-columns">
+                <div class="study-panel">
+                    <div class="study-panel-head"><h2>已知现象</h2></div>
+                    <ul>
+                        {% for fact in scenario.facts %}
+                        <li>{{ fact }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="study-panel">
+                    <div class="study-panel-head"><h2>建议命令</h2></div>
+                    <div class="command-list">
+                        {% for command in scenario.commands %}
+                        <code>{{ command }}</code>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="layer-diagnosis">
+                {% for layer in scenario.layers %}
+                <div class="diagnosis-row">
+                    <strong>{{ layer.name }}</strong>
+                    <span>{{ layer.status }}</span>
+                    <p>{{ layer.evidence }}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="packet-insight">
+                根因：{{ scenario.root_cause }}
+            </div>
+
+            <div class="report-actions">
+                <button class="btn btn-secondary generate-report" type="button">生成排障报告</button>
+            </div>
+            <div class="report-box" data-report-for="{{ scenario.id }}"></div>
+        </article>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/lab-tabs.js"></script>
+{% endblock %}

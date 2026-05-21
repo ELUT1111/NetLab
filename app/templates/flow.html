@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}数据流模拟器 — 网络传输全过程{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>数据流模拟器</h1>
+    <p class="subtitle">输入一条消息，观看它如何从发送端的7层逐层封装，穿越网络，再在接收端逐层解封装</p>
+</div>
+
+<div class="flow-container">
+    <!-- Left: Controls -->
+    <div class="flow-controls">
+        <div class="card">
+            <h3 style="margin-bottom: 1rem;">💬 输入你的消息</h3>
+            <textarea id="messageInput" placeholder="输入要发送的消息，例如：Hello, Network!">Hello, Network!</textarea>
+
+            <div class="flow-mode">
+                <label class="flow-mode-option">
+                    <input type="radio" name="flowMode" value="osi" checked>
+                    <span>OSI 教材视角</span>
+                </label>
+                <label class="flow-mode-option">
+                    <input type="radio" name="flowMode" value="real">
+                    <span>真实 TCP/IP 视角</span>
+                </label>
+            </div>
+
+            <div class="flow-buttons">
+                <button class="btn btn-primary" id="btnStart" onclick="startFlow()">
+                    🚀 开始模拟
+                </button>
+                <button class="btn btn-secondary" id="btnReset" onclick="resetFlow()">
+                    🔄 重置
+                </button>
+            </div>
+
+            <div class="flow-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">准备就绪</div>
+            </div>
+
+            <!-- Packet Visualization -->
+            <div class="packet-visual">
+                <div class="packet-box" id="packetBox">
+                    <div class="packet-segment data" id="pktData" style="display:none;">数据</div>
+                    <div class="packet-segment tcp" id="pktTcp" style="display:none;">TCP头</div>
+                    <div class="packet-segment ip" id="pktIp" style="display:none;">IP头</div>
+                    <div class="packet-segment eth" id="pktEth" style="display:none;">帧头</div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius); border: 1px solid var(--border);">
+                <h4 style="font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--text-muted);">图例</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.8rem;">
+                    <span style="display: flex; align-items: center; gap: 4px;">
+                        <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--accent-green);"></span>
+                        应用数据
+                    </span>
+                    <span style="display: flex; align-items: center; gap: 4px;">
+                        <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--accent-blue);"></span>
+                        TCP头部
+                    </span>
+                    <span style="display: flex; align-items: center; gap: 4px;">
+                        <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--accent-purple);"></span>
+                        IP头部
+                    </span>
+                    <span style="display: flex; align-items: center; gap: 4px;">
+                        <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--accent-orange);"></span>
+                        帧头尾
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Timeline -->
+    <div class="flow-timeline" id="flowTimeline">
+        <!-- Steps will be populated by JS -->
+        <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📡</div>
+            <p>输入消息并点击"开始模拟"，<br>观看数据在网络中的完整旅程</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const FLOW_STEPS = {{ steps | safe }};
+const REAL_FLOW_STEPS = {{ real_steps | safe }};
+</script>
+<script src="/static/js/flow-simulator.js"></script>
+{% endblock %}

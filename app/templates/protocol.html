@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}{{ protocol.name }} 协议详解 — 计算机网络{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="breadcrumb">
+    <a href="/">首页</a>
+    <span class="sep">›</span>
+    {% if layer_info %}
+    <a href="{{ back_url }}">{{ layer_info }}</a>
+    <span class="sep">›</span>
+    {% endif %}
+    <span class="current">{{ protocol.name }}</span>
+</nav>
+
+<div class="page-header">
+    <h1>{{ protocol.name }} 协议详解</h1>
+    <p class="subtitle">{{ protocol.summary }}</p>
+</div>
+
+<!-- What -->
+<div class="proto-section">
+    <h2 class="proto-section-title">📖 是什么</h2>
+    <div class="proto-card-body">{{ protocol.what | replace("\n", "<br>") | safe }}</div>
+</div>
+
+<!-- How -->
+<div class="proto-section">
+    <h2 class="proto-section-title">⚙️ 工作原理</h2>
+    <div class="proto-card-body">{{ protocol.how | replace("\n", "<br>") | safe }}</div>
+</div>
+
+<!-- Algorithms -->
+{% if protocol.algorithms %}
+<div class="proto-section">
+    <h2 class="proto-section-title">🧮 核心算法</h2>
+    {% for algo in protocol.algorithms %}
+    <div class="algo-card">
+        <div class="algo-header">
+            <span class="algo-name">{{ algo.name }}</span>
+            {% if algo.type %}<span class="algo-type">{{ algo.type }}</span>{% endif %}
+        </div>
+        <div class="algo-desc">{{ algo.desc | replace("\n", "<br>") | safe }}</div>
+        {% if algo.steps %}
+        <div class="algo-steps">
+            <h4>算法步骤：</h4>
+            <ol>
+            {% for step in algo.steps %}
+                <li>{{ step }}</li>
+            {% endfor %}
+            </ol>
+        </div>
+        {% endif %}
+        {% if algo.example %}
+        <div class="algo-example">
+            <h4>示例：</h4>
+            <pre>{{ algo.example }}</pre>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Header Fields -->
+{% if protocol.header_fields %}
+<div class="proto-section">
+    <h2 class="proto-section-title">📦 协议字段 / 头部格式</h2>
+    <div class="header-table-wrap">
+        <table class="header-table">
+            <thead>
+                <tr>
+                    <th>字段名</th>
+                    <th>大小</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in protocol.header_fields %}
+                <tr>
+                    <td class="field-name">{{ f.field }}</td>
+                    <td class="field-size">{{ f.size }}</td>
+                    <td>{{ f.desc }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- Example -->
+{% if protocol.example %}
+<div class="proto-section">
+    <h2 class="proto-section-title">🔬 抓包 / 示例</h2>
+    <div class="example-box">{{ protocol.example | replace("\n", "<br>") | safe }}</div>
+</div>
+{% endif %}
+
+<!-- Use Cases -->
+{% if protocol.use_cases %}
+<div class="proto-section">
+    <h2 class="proto-section-title">🌍 应用场景</h2>
+    <div class="use-case-list">
+        {% for uc in protocol.use_cases %}
+        <div class="use-case-item">{{ uc }}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Related Protocols -->
+{% if protocol.related %}
+<div class="proto-section">
+    <h2 class="proto-section-title">🔗 关联协议</h2>
+    <div class="related-links">
+        {% for r in protocol.related %}
+        <a class="related-chip" href="/protocol/{{ r | proto_slug }}">{{ r }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Tips -->
+{% if protocol.tips %}
+<div class="proto-section">
+    <h2 class="proto-section-title">💡 面试 / 考试要点</h2>
+    <div class="tips-box">
+        {% for tip in protocol.tips %}
+        <div class="tip-item">{{ tip }}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if sources %}
+<div class="proto-section">
+    <h2 class="proto-section-title">📚 标准 / 来源</h2>
+    <div class="source-list">
+        {% for source in sources %}
+        <a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Back -->
+<div style="text-align: center; margin: 2rem 0 3rem;">
+    <a href="{{ back_url }}" class="btn btn-secondary">← 返回{{ layer_info or '上一页' }}</a>
+</div>
+{% endblock %}

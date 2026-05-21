@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}学习路线 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>计算机网络学习路线</h1>
+    <p class="subtitle">按“基础概念 → 接入网络 → 路由转发 → 传输层 → 现代 Web → 排障安全”的顺序建立完整知识链路</p>
+</div>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">学习进度</h2>
+    <div class="learning-progress">
+        <div class="progress-bar">
+            <div class="progress-fill" id="roadmapProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="route-row">
+            <span id="roadmapProgressText">尚未开始</span>
+            <strong id="roadmapNextStep">从第 1 阶段开始</strong>
+        </div>
+    </div>
+</section>
+
+<div class="study-grid">
+    {% for stage in stages %}
+    <section class="study-panel roadmap-stage" data-stage-index="{{ loop.index0 }}">
+        <div class="study-panel-head">
+            <label class="stage-check">
+                <input type="checkbox" class="roadmap-check" data-stage="{{ loop.index0 }}">
+                <span>{{ stage.title }}</span>
+            </label>
+            <p>{{ stage.goal }}</p>
+        </div>
+        <div class="study-columns">
+            <div>
+                <h3>核心主题</h3>
+                <ul>
+                    {% for topic in stage.topics %}
+                    <li>{{ topic }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h3>练习目标</h3>
+                <ul>
+                    {% for item in stage.practice %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="study-links">
+            {% for link in stage.links %}
+            <a href="{{ link }}">{{ link }}</a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+</div>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">阶段性检查</h2>
+    <div class="concept-tags">
+        {% for item in checkpoints %}
+        <span class="concept-tag">{{ item }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/roadmap.js"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}学习依赖图{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>学习依赖图</h1>
+    <p class="subtitle">按概念前置关系规划学习顺序，避免直接跳到高阶专题</p>
+</div>
+
+<section class="proto-section">
+    <div class="protocol-map dependency-map" id="learningGraph">
+        {% for node in graph.nodes %}
+        <button class="protocol-node" type="button" data-node="{{ node.id }}">
+            <strong>{{ node.label }}</strong>
+            <span>{{ node.group }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">依赖说明</h2>
+    <div class="graph-detail" id="graphDetail">
+        <p class="proto-card-body">点击任意概念查看前置和后续学习关系。</p>
+    </div>
+    <div class="edge-list">
+        {% for edge in graph.edges %}
+        <div class="route-row" data-from="{{ edge.from }}" data-to="{{ edge.to }}">
+            <span>{{ edge.from }} → {{ edge.to }}</span>
+            <strong>{{ edge.label }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const LEARNING_GRAPH = {{ graph | tojson }};
+</script>
+<script src="/static/js/learning-graph.js"></script>
+{% endblock %}

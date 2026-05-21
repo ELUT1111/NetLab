@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}IP 地址与子网划分{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>IP 地址与子网划分</h1>
+    <p class="subtitle">掌握 CIDR、子网掩码、网络地址、广播地址、可用主机范围和最长前缀匹配</p>
+</div>
+
+<div class="study-grid">
+    {% for section in sections %}
+    <section class="study-panel">
+        <div class="study-panel-head">
+            <h2>{{ section.title }}</h2>
+            <p>{{ section.body }}</p>
+        </div>
+        <ul>
+            {% for item in section["items"] %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endfor %}
+</div>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">交互式子网计算器</h2>
+    <div class="subnet-tool">
+        <form class="subnet-form" id="subnetForm">
+            <label for="cidrInput">IPv4/CIDR</label>
+            <div class="subnet-input-row">
+                <input id="cidrInput" name="cidr" type="text" value="192.168.10.37/27" placeholder="例如 192.168.10.37/27">
+                <button class="btn btn-primary" type="submit">计算</button>
+                <button class="btn btn-secondary" type="button" id="practiceBtn">随机练习</button>
+            </div>
+        </form>
+        <div class="subnet-error" id="subnetError" hidden></div>
+        <div class="subnet-practice" id="subnetPractice" hidden></div>
+        <div class="subnet-result-grid" id="subnetResult" hidden>
+            <div><span>IP 地址</span><strong data-field="ip"></strong></div>
+            <div><span>前缀长度</span><strong data-field="prefix_length"></strong></div>
+            <div><span>子网掩码</span><strong data-field="subnet_mask"></strong></div>
+            <div><span>反掩码</span><strong data-field="wildcard_mask"></strong></div>
+            <div><span>网络地址</span><strong data-field="network_address"></strong></div>
+            <div><span>广播地址</span><strong data-field="broadcast_address"></strong></div>
+            <div><span>可用主机范围</span><strong data-field="usable_range"></strong></div>
+            <div><span>可用主机数</span><strong data-field="usable_hosts"></strong></div>
+            <div><span>地址总数</span><strong data-field="total_addresses"></strong></div>
+            <div><span>主机位数</span><strong data-field="host_bits"></strong></div>
+        </div>
+        <div class="subnet-binary" id="subnetBinary" hidden>
+            <div><span>IP 二进制</span><code data-field="binary_ip"></code></div>
+            <div><span>掩码二进制</span><code data-field="binary_mask"></code></div>
+        </div>
+        <p class="proto-card-body subnet-explain" id="subnetExplain"></p>
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">计算示例</h2>
+    <div class="header-table-wrap">
+        <table class="header-table">
+            <thead>
+                <tr>
+                    <th>CIDR</th>
+                    <th>掩码</th>
+                    <th>块大小</th>
+                    <th>网络地址</th>
+                    <th>广播地址</th>
+                    <th>可用主机范围</th>
+                    <th>可用数</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for example in examples %}
+                <tr>
+                    <td class="field-name">{{ example.cidr }}</td>
+                    <td>{{ example.mask }}</td>
+                    <td>{{ example.block }}</td>
+                    <td>{{ example.network }}</td>
+                    <td>{{ example.broadcast }}</td>
+                    <td>{{ example.usable }}</td>
+                    <td>{{ example.hosts }}</td>
+                </tr>
+                <tr>
+                    <td colspan="7">{{ example.explain }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">最长前缀匹配专项练习</h2>
+    <div class="subnet-tool">
+        <button class="btn btn-secondary" type="button" id="routePracticeBtn">生成路由题</button>
+        <div class="subnet-practice" id="routePracticeQuestion" hidden></div>
+        <div class="route-demo" id="routePracticeTable"></div>
+        <p class="proto-card-body subnet-explain" id="routePracticeExplain"></p>
+    </div>
+</section>
+
+<section class="proto-section">
+    <h2 class="proto-section-title">路由表最长前缀匹配</h2>
+    <div class="route-demo">
+        {% for route in routes %}
+        <div class="route-row">
+            <span>{{ route.prefix }}</span>
+            <strong>{{ route.next_hop }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+    <p class="proto-card-body">如果目的地址是 10.1.2.99，四条路由中前三条都能匹配，但 10.1.2.0/24 最精确，所以选择 R3。默认路由 0.0.0.0/0 只在没有更精确匹配时使用。</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/subnetting.js"></script>
+{% endblock %}

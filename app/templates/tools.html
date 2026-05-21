@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}命令实验页 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>命令实验页</h1>
+    <p class="subtitle">把常用网络命令按用途、观察信号和后续学习路径串起来</p>
+</div>
+
+<section class="reference-grid">
+    {% for tool in tools %}
+    <article class="reference-card">
+        <div class="reference-card-head">
+            <h2>{{ tool.name }}</h2>
+            <p>{{ tool.purpose }}</p>
+        </div>
+        <h3>常用命令</h3>
+        <div class="command-list">
+            {% for command in tool.commands %}
+            <code>{{ command }}</code>
+            {% endfor %}
+        </div>
+        <h3>重点观察</h3>
+        <ul>
+            {% for signal in tool.signals %}
+            <li>{{ signal }}</li>
+            {% endfor %}
+        </ul>
+        <div class="study-links">
+            {% for link in tool.next %}
+            <a href="{{ link }}">{{ link }}</a>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

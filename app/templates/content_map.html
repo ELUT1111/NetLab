@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}内容地图 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>内容地图</h1>
+    <p class="subtitle">按主题快速定位模型、协议、实验、排障和复盘入口</p>
+</div>
+
+<section class="reference-grid">
+    {% for group in content_map %}
+    <article class="reference-card compact">
+        <h2>{{ group.group }}</h2>
+        <div class="content-map-links">
+            {% for url, label in group.links %}
+            <a href="{{ url }}">{{ label }}</a>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

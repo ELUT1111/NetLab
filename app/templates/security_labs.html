@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}安全专题实验 — 计算机网络{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>安全专题实验</h1>
+    <p class="subtitle">围绕 TLS、DNSSEC、防火墙策略等高频安全网络问题建立证据链</p>
+</div>
+
+<div class="lab-layout">
+    <aside class="lab-sidebar">
+        {% for lab in labs %}
+        <button class="lab-tab {% if loop.first %}active{% endif %}" type="button" data-scenario="{{ lab.id }}">
+            <span>{{ lab.title }}</span>
+            <small>{{ lab.scenario }}</small>
+        </button>
+        {% endfor %}
+    </aside>
+    <section class="lab-main">
+        {% for lab in labs %}
+        <article class="lab-panel {% if loop.first %}active{% endif %}" data-panel="{{ lab.id }}">
+            <div class="lab-panel-head">
+                <div>
+                    <h2>{{ lab.title }}</h2>
+                    <p>{{ lab.scenario }}</p>
+                </div>
+                <span class="lab-badge">安全实验</span>
+            </div>
+            <div class="study-columns">
+                <div class="study-panel">
+                    <div class="study-panel-head"><h2>检查点</h2></div>
+                    <ul>
+                        {% for check in lab.checks %}
+                        <li>{{ check }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="study-panel">
+                    <div class="study-panel-head"><h2>命令</h2></div>
+                    <div class="command-list">
+                        {% for command in lab.commands %}
+                        <code>{{ command }}</code>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="packet-insight">{{ lab.conclusion }}</div>
+        </article>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/lab-tabs.js"></script>
+{% endblock %}
